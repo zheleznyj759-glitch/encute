@@ -9,7 +9,7 @@ class MoveScriptToFooter extends Action {
 		$this->name = $name;
 	}
 
-	public function moveToFooterRecursively(\WP_Scripts $wpScripts, string $name) {
+	protected function move(\WP_Scripts $wpScripts, string $name) {
 		if (wp_script_is($name, 'registered')) {
 			$src = $wpScripts->registered[$name]->src;
 			$version = $wpScripts->registered[$name]->ver;
@@ -18,12 +18,12 @@ class MoveScriptToFooter extends Action {
 			wp_register_script($name, $src, $dependencies, $version, true);
 
 			foreach ((array) $dependencies as $dependency) {
-				$this->moveToFooterRecursively($wpScripts, $dependency);
+				$this->move($wpScripts, $dependency);
 			}
 		}
 	}
 
 	public function handle(\WP_Scripts $wpScripts): void {
-		$this->moveToFooterRecursively($wpScripts, $this->name);
+		$this->move($wpScripts, $this->name);
 	}
 }
