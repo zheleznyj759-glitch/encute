@@ -14,10 +14,8 @@ abstract class Action implements Actionable {
 		$this->asset= $asset;
 	}
 
-	public static function dispatch(...$args): Actionable {
+	public static function dispatch(...$args): void {
 		$action = new static(...$args);
 		app()->make(ActionQueue::class)->add($action);
-
-		return $action;
 	}
 }
